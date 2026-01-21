@@ -1,0 +1,162 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #f4f7fb;
+  color: #111;
+}
+
+body.dark {
+  background: #121212;
+  color: #eee;
+}
+
+.page {
+  display: none;
+  padding: 60px 20px 90px;
+  min-height: 100vh;
+  text-align: center;
+}
+
+.page.active {
+  display: block;
+}
+
+h1 {
+  color: #e63946;
+}
+
+/* Budget */
+.budget-box {
+  margin: 15px auto;
+}
+
+#budgetStatus {
+  font-weight: bold;
+  margin-top: 5px;
+}
+
+/* Summary */
+.summary {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  margin: 20px 0;
+}
+
+.card {
+  background: white;
+  padding: 15px;
+  border-radius: 10px;
+  font-weight: bold;
+  animation: pop 0.4s ease;
+}
+
+body.dark .card,
+body.dark li {
+  background: #1f1f1f;
+}
+
+input, select, button {
+  width: 90%;
+  max-width: 320px;
+  padding: 10px;
+  margin: 8px auto;
+  display: block;
+}
+
+button {
+  background: #457b9d;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+ul {
+  list-style: none;
+}
+
+li {
+  background: white;
+  margin: 10px auto;
+  padding: 10px;
+  max-width: 320px;
+  border-radius: 8px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* Nav */
+.bottom-nav {
+  position: fixed;
+  bottom: 0;
+  width: 100%;
+  height: 60px;
+  background: white;
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+}
+
+body.dark .bottom-nav {
+  background: #1f1f1f;
+}
+
+.bottom-nav button {
+  background: none;
+  font-size: 22px;
+}
+
+/* Top buttons */
+#darkToggle {
+  position: fixed;
+  top: 10px;
+  right: 10px;
+  background: none;
+  border: none;
+  font-size: 22px;
+}
+
+#logoutBtn {
+  position: fixed;
+  top: 10px;
+  left: 10px;
+  background: #ef4444;
+  padding: 6px 10px;
+  border-radius: 6px;
+  display: none;
+}
+
+/* Toast */
+#toast {
+  position: fixed;
+  bottom: 80px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #333;
+  color: white;
+  padding: 10px 16px;
+  border-radius: 8px;
+  display: none;
+  z-index: 2000;
+}
+
+#toast.show {
+  display: block;
+}
+
+.hint {
+  font-size: 12px;
+  color: gray;
+}
+
+@keyframes pop {
+  from { transform: scale(0.9); opacity: 0.5; }
+  to { transform: scale(1); opacity: 1; }
+}

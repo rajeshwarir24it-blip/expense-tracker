@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Expense Tracker</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- DARK MODE -->
+  <button id="darkToggle">🌙</button>
+
+  <!-- LOGOUT -->
+  <button id="logoutBtn">Logout</button>
+
+  <!-- TOAST -->
+  <div id="toast"></div>
+
+  <!-- LOGIN -->
+  <section id="login" class="page active">
+    <h2>Login</h2>
+    <form id="loginForm">
+      <input id="loginUser" placeholder="Username" required>
+      <input id="loginPass" type="password" placeholder="Password" required>
+      <button type="submit">Login</button>
+    </form>
+    <p class="hint">Use any username and password</p>
+  </section>
+
+  <!-- HOME -->
+  <section id="home" class="page">
+    <h2>Dashboard</h2>
+
+    <p>Total Expense</p>
+    <h1 id="total">₹0</h1>
+
+    <!-- BUDGET -->
+    <div class="budget-box">
+      <input id="budgetInput" type="number" placeholder="Set monthly budget ₹">
+      <p id="budgetStatus"></p>
+    </div>
+
+    <!-- SUMMARY -->
+    <div class="summary">
+      <div class="card">🍔 Food<br>₹<span id="food">0</span></div>
+      <div class="card">🚌 Travel<br>₹<span id="travel">0</span></div>
+      <div class="card">🛍 Shopping<br>₹<span id="shopping">0</span></div>
+      <div class="card">📦 Others<br>₹<span id="others">0</span></div>
+    </div>
+
+    <!-- MONTH FILTER -->
+    <select id="monthFilter">
+      <option value="all">All Months</option>
+      <option value="0">January</option>
+      <option value="1">February</option>
+      <option value="2">March</option>
+      <option value="3">April</option>
+      <option value="4">May</option>
+      <option value="5">June</option>
+      <option value="6">July</option>
+      <option value="7">August</option>
+      <option value="8">September</option>
+      <option value="9">October</option>
+      <option value="10">November</option>
+      <option value="11">December</option>
+    </select>
+
+    <!-- CHART -->
+    <canvas id="chart" width="320" height="220"></canvas>
+  </section>
+
+  <!-- ADD -->
+  <section id="add" class="page">
+    <h2>Add / Edit Expense</h2>
+    <form id="expenseForm">
+      <input id="name" placeholder="Expense name" required>
+      <input id="amount" type="number" placeholder="Amount" required>
+
+      <select id="category" required>
+        <option value="">Select Category</option>
+        <option value="Food">Food</option>
+        <option value="Travel">Travel</option>
+        <option value="Shopping">Shopping</option>
+        <option value="Others">Others</option>
+      </select>
+
+      <button type="submit">Save Expense</button>
+    </form>
+  </section>
+
+  <!-- LIST -->
+  <section id="list" class="page">
+    <h2>Expenses</h2>
+
+    <select id="categoryFilter">
+      <option value="all">All Categories</option>
+      <option value="Food">Food</option>
+      <option value="Travel">Travel</option>
+      <option value="Shopping">Shopping</option>
+      <option value="Others">Others</option>
+    </select>
+
+    <input id="search" placeholder="Search expenses">
+
+    <button onclick="exportCSV()">Export CSV</button>
+
+    <ul id="expenseList"></ul>
+  </section>
+
+  <!-- NAV -->
+  <nav class="bottom-nav">
+    <button onclick="showPage('home')">🏠</button>
+    <button onclick="showPage('add')">➕</button>
+    <button onclick="showPage('list')">📋</button>
+  </nav>
+
+  <script src="script.js"></script>
+</body>
+</html>
